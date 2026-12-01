@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0f2a20">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14172e" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Prefactibilidad de plantas de biogás con residuos orgánicos en Colombia: inversión, TIR, VPN y recuperación, con cada dato respaldado por su fuente.">
 <title>BiogásLab · Prefactibilidad de biogás en Colombia</title>
 <script>try{var u=JSON.parse(localStorage.getItem('biogaslab-ui')||'{}'),t=u.theme||'auto';if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
@@ -12,24 +13,24 @@
 *,*::before,*::after{box-sizing:border-box}
 :root{
   --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--r:12px;
-  --bg:#f3f5f1;--surface:#fff;--surface-2:#f7f9f6;--surface-3:#edf1ec;--border:#e0e7e1;--border-strong:#ccd7ce;
-  --text:#19291f;--muted:#5a6c63;--faint:#8a9a92;
-  --brand:#17654c;--brand-hover:#105239;--brand-soft:#e2f1e8;--brand-ink:#0d3f2f;--on-brand:#fff;
-  --accent:#b8722a;--accent-soft:#f8ebda;
-  --ok:#23764d;--ok-soft:#e0f2e7;--warn:#985b0b;--warn-soft:#fbefd9;--bad:#ae3a2e;--bad-soft:#fae5e2;--info:#28609a;--info-soft:#e2edf8;
-  --head-bg:#0f2a20;--head-text:#d4e5dc;
+  --bg:#eef0f6;--surface:#fff;--surface-2:#f6f7fb;--surface-3:#e7eaf3;--border:#dde1ec;--border-strong:#c8cede;
+  --text:#161a3d;--muted:#575d7c;--faint:#8a8fa8;
+  --brand:#3047e0;--brand-hover:#2437c2;--brand-soft:#e6e9fd;--brand-ink:#1d2a9a;--on-brand:#fff;
+  --accent:#0e7f92;--accent-soft:#dcf4f7;--core:#13b6cf;
+  --ok:#1f7a4c;--ok-soft:#e0f2e7;--warn:#985b0b;--warn-soft:#fbefd9;--bad:#ae3a2e;--bad-soft:#fae5e2;--info:#28609a;--info-soft:#e2edf8;
+  --head-bg:#fff;--head-text:#161a3d;--hero:#2a3dd1;--hero-ink:#fff;
   --pos:#257de0;--neg:#ec4647;--s1:#257de0;--s2:#f47230;
-  --shadow:0 1px 2px rgba(15,42,32,.04),0 6px 16px -6px rgba(15,42,32,.10);--shadow-lg:0 24px 60px -12px rgba(8,26,19,.35);
-  --ring:0 0 0 3px rgba(23,101,76,.25);color-scheme:light}
+  --shadow:0 1px 2px rgba(22,26,61,.04),0 8px 20px -10px rgba(22,26,61,.14);--shadow-lg:0 24px 60px -12px rgba(12,15,48,.35);
+  --ring:0 0 0 3px rgba(19,182,207,.35);color-scheme:light}
 [data-theme=dark]{
-  --bg:#0c1310;--surface:#131c18;--surface-2:#17221d;--surface-3:#1d2a24;--border:#22302a;--border-strong:#2f4037;
-  --text:#e2ebe6;--muted:#9cafa5;--faint:#6c8277;
-  --brand:#3fae84;--brand-hover:#52c296;--brand-soft:#15342a;--brand-ink:#a8e2c8;--on-brand:#04150e;
-  --accent:#e0a35a;--accent-soft:#36291a;
+  --bg:#0d0f20;--surface:#14172e;--surface-2:#191d38;--surface-3:#202544;--border:#262b4a;--border-strong:#343a5e;
+  --text:#e7e9f6;--muted:#a3a8c7;--faint:#71779a;
+  --brand:#8293ff;--brand-hover:#9aa8ff;--brand-soft:#1f2652;--brand-ink:#c6ccff;--on-brand:#0b0e2a;
+  --accent:#4fd3e6;--accent-soft:#11303a;--core:#4fd3e6;
   --ok:#5cc28c;--ok-soft:#143225;--warn:#e6aa4d;--warn-soft:#362812;--bad:#f08074;--bad-soft:#3a1c19;--info:#79b0e6;--info-soft:#14283b;
-  --head-bg:#08100d;--head-text:#c4d8ce;
+  --head-bg:#14172e;--head-text:#e7e9f6;--hero:#2b37a8;--hero-ink:#fff;
   --pos:#338ced;--neg:#eb6263;--s1:#338ced;--s2:#e76624;
-  --shadow:0 1px 0 rgba(255,255,255,.02);--shadow-lg:0 24px 60px -12px rgba(0,0,0,.6);--ring:0 0 0 3px rgba(63,174,132,.35);color-scheme:dark}
+  --shadow:0 1px 0 rgba(255,255,255,.02);--shadow-lg:0 24px 60px -12px rgba(0,0,0,.6);--ring:0 0 0 3px rgba(79,211,230,.4);color-scheme:dark}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
 body{margin:0;font:14.5px/1.55 var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
 h1,h2,h3{margin:0;line-height:1.2}
@@ -38,14 +39,15 @@ a{color:var(--brand)}
 .muted{color:var(--muted)}.small{font-size:12.5px}.nowrap{white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* encabezado */
-.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 28px;background:var(--head-bg);color:var(--head-text)}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 28px;background:var(--head-bg);color:var(--head-text);border-bottom:1px solid var(--border)}
 .brand{display:flex;align-items:center;gap:11px}
-.brand-mark{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#eafff4;background:linear-gradient(140deg,#3a9c74,#17654c 60%,#0f4a37);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-.brand b{display:block;color:#f2f8f5;font-size:16px}
-.brand small{display:block;font-size:11px;letter-spacing:.4px;color:#8fb3a2}
+.brand-mark{width:36px;height:36px;border-radius:50% 50% 50% 12px;display:grid;place-items:center;color:#fff;background:linear-gradient(200deg,var(--core) 0%,#3047e0 55%,#1b2590 100%);transform:rotate(-45deg)}
+.brand-mark svg{transform:rotate(45deg)}
+.brand b{display:block;color:var(--text);font-size:16.5px;font-weight:800;letter-spacing:-.3px}
+.brand small{display:block;font-size:12px;color:var(--muted)}
 .spacer{flex:1}
-.top .btn-ghost{color:var(--head-text)}
-.top .btn-ghost:hover{background:rgba(255,255,255,.08);color:#fff}
+.top .btn-ghost{color:var(--muted)}
+.top .btn-ghost:hover{background:var(--surface-3);color:var(--text)}
 /* botones */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 14px;border-radius:9px;border:1px solid transparent;font:inherit;font-size:13.5px;font-weight:600;line-height:1;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background .15s,border-color .15s,color .15s}
 .btn-primary{background:var(--brand);color:var(--on-brand)}.btn-primary:hover{background:var(--brand-hover)}
@@ -57,16 +59,16 @@ a{color:var(--brand)}
 /* estructura */
 .wrap{max-width:1360px;margin:0 auto;padding:26px 28px 64px}
 .intro{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:20px}
-.intro h1{font-size:clamp(23px,2.6vw,30px);letter-spacing:-.5px;text-wrap:balance;max-width:820px}
-.intro p{margin:8px 0 0;max-width:760px;color:var(--muted)}
-.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.intro h1{font-size:clamp(27px,3.4vw,42px);font-weight:800;letter-spacing:-1.2px;line-height:1.08;text-wrap:balance;max-width:20ch}
+.intro p{margin:12px 0 0;max-width:68ch;color:var(--muted);font-size:15px}
+.vlabel{font-size:13px;font-weight:600;color:rgba(255,255,255,.78);margin-bottom:6px}
 .layout{display:grid;grid-template-columns:minmax(330px,430px) minmax(0,1fr);gap:20px;align-items:start}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow)}
 .inputs{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;scrollbar-width:thin}
 .sec{padding:18px 20px;border-bottom:1px solid var(--border)}
 .sec:last-child{border-bottom:0}
 .sec h2{display:flex;align-items:center;gap:9px;font-size:14.5px;margin-bottom:12px}
-.num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-size:12px;font-weight:700}
+.num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand-ink);font-size:12.5px;font-weight:800}
 .results{display:grid;gap:16px;min-width:0}
 .card-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;padding:15px 20px;border-bottom:1px solid var(--border)}
 .card-head h3{font-size:15px}
@@ -90,11 +92,14 @@ select{appearance:none;-webkit-appearance:none;padding-right:30px;background-ima
 .seg button{min-height:40px;border:0;border-radius:7px;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:650;cursor:pointer;padding:6px 8px;line-height:1.2}
 .seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .row-res{border:1px solid var(--border);border-radius:10px;padding:10px 12px 12px;margin-top:10px;background:var(--surface-2)}
-.row-top{display:grid;grid-template-columns:minmax(0,1fr) 124px 34px;gap:8px;align-items:end}
+.row-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;grid-template-areas:"sel sel btn" "qty . .";gap:8px;align-items:end}
+.row-top>label:first-child{grid-area:sel}.row-top>label:nth-child(2){grid-area:qty}.row-top>button{grid-area:btn}
 .row-top label.f{margin-top:0}
 .subinfo{font-size:12px;color:var(--muted);margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
 .lab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
 .lab label.f{margin-top:0}
+.lab.one{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.hero-btn{width:100%;margin-top:8px;background:#fff;color:var(--hero);min-height:36px;white-space:normal;line-height:1.2;padding:6px 10px}.hero-btn:hover{background:#e9ecff}
 .linkbtn{border:0;background:none;padding:0;color:var(--brand);font:inherit;font-size:12px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .src{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 5px;border:0;border-radius:5px;background:var(--brand-soft);color:var(--brand-ink);font:600 10.5px/1 var(--font);cursor:pointer;vertical-align:1px}
 .src:hover{background:var(--brand);color:var(--on-brand)}
@@ -105,22 +110,26 @@ details.adv summary::-webkit-details-marker,summary::-webkit-details-marker{disp
 details.adv summary .chev{transition:transform .2s}
 details.adv[open] summary .chev{transform:rotate(90deg)}
 .advgrp{padding:0 20px 14px}
-.advgrp h4{margin:14px 0 4px;font-size:11.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.advgrp h4{margin:16px 0 4px;font-size:13px;font-weight:700;color:var(--text)}
 .prow{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--border)}
 .prow .pl{font-size:13px}
 .prow .pn{font-size:11.5px;color:var(--muted);margin-top:2px}
 .prow .unit input{min-height:34px}
 /* resultados */
-.verdict{padding:20px 22px}
+.verdict{padding:24px 26px;background:var(--hero);color:var(--hero-ink);border-color:transparent;box-shadow:0 18px 40px -18px rgba(42,61,209,.55)}
+.verdict .src{background:rgba(255,255,255,.16);color:#fff}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
-.kpi{padding:14px 16px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)}
-.kpi .l{font-size:12px;font-weight:650;color:var(--muted)}
+.kpi{padding:14px 16px;border-radius:10px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18)}
+.kpi .l{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.8)}
 .kpi .v{font-size:clamp(20px,2.2vw,26px);font-weight:750;letter-spacing:-.5px;margin-top:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.kpi .s{font-size:11.5px;color:var(--muted);margin-top:2px}
-.kpi.good .v{color:var(--ok)}.kpi.badv .v{color:var(--bad)}
-.vtext{font-size:16px;margin:0;max-width:860px}
+.kpi .s{font-size:12px;color:rgba(255,255,255,.75);margin-top:3px}
+.pill{display:inline-flex;align-items:center;gap:4px;margin-top:7px;padding:2px 9px 2px 6px;border-radius:99px;font-size:11.5px;font-weight:700}
+.pill.ok{background:#c9f2dc;color:#0b5530}.pill.no{background:#ffd9d6;color:#8e1d1a}
+
+.vtext{font-size:17px;line-height:1.5;margin:0;max-width:70ch}
 .vtext b{font-weight:700}
-.warns{display:grid;gap:8px;margin-top:14px}
+.warns{display:grid;gap:8px}
+.warns:empty{display:none}
 .wr{display:flex;gap:9px;align-items:flex-start;font-size:13px;padding:9px 12px;border-radius:9px;background:var(--warn-soft);color:var(--warn)}
 .wr.info{background:var(--info-soft);color:var(--info)}
 .wr .i{margin-top:2px}
@@ -130,7 +139,7 @@ details.adv[open] summary .chev{transform:rotate(90deg)}
 .fact .v{font-size:18px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
 .fact .s{font-size:11.5px;color:var(--muted)}
 table.t{width:100%;border-collapse:collapse;font-size:13px}
-.t th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);padding:9px 10px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+.t th{text-align:left;font-size:12px;font-weight:650;color:var(--muted);padding:9px 10px;border-bottom:1px solid var(--border);background:var(--surface-2)}
 .t td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
 .t .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .t tfoot td{font-weight:700;background:var(--surface-2);border-bottom:0}
@@ -162,7 +171,7 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}
 footer{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:960px){.layout{grid-template-columns:minmax(0,1fr)}.inputs{position:static;max-height:none}}
-@media(max-width:600px){.wrap{padding:18px 14px 48px}.top{padding:10px 14px}.brand small{display:none}.top .lbl{display:none}.row-top{grid-template-columns:minmax(0,1fr) 112px 34px}.lab{grid-template-columns:1fr 1fr}.prow{grid-template-columns:minmax(0,1fr) 140px}.fig{height:260px}.sec,.card-head,.card-body,.verdict{padding-left:16px;padding-right:16px}}
+@media(max-width:600px){.wrap{padding:18px 14px 48px}.top{padding:10px 14px}.brand small{display:none}.top .lbl{display:none}.lab{grid-template-columns:1fr 1fr}.prow{grid-template-columns:minmax(0,1fr) 140px}.fig{height:260px}.sec,.card-head,.card-body,.verdict{padding-left:16px;padding-right:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.top,.inputs,.noprint{display:none!important}.layout{grid-template-columns:1fr}.wrap{padding:0}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
 </style>
@@ -171,7 +180,7 @@ footer{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
 <header class="top">
   <div class="brand">
     <div class="brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 6.5 6 10.5A6 6 0 0 1 6 13.5C6 9.5 9 7 12 3z"/><path d="M12 18a2.5 2.5 0 0 1-2.5-2.5c0-1.6 1.2-2.5 2.5-4 1.3 1.5 2.5 2.4 2.5 4A2.5 2.5 0 0 1 12 18z"/></svg></div>
-    <div><b>BiogásLab</b><small>Prefactibilidad de biogás · Colombia</small></div>
+    <div><b>BiogásLab</b><small>Prefactibilidad de biogás en Colombia</small></div>
   </div>
   <div class="spacer"></div>
   <button type="button" class="btn btn-ghost btn-sm" id="btnSrc"><span class="lbl">Fuentes</span><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg></button>
@@ -183,9 +192,8 @@ footer{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
 <main class="wrap">
   <section class="intro">
     <div>
-      <div class="eyebrow">Residuos orgánicos · precios de Colombia</div>
       <h1>¿Cuánto cuesta una planta de biogás y en cuánto tiempo se recupera?</h1>
-      <p>Indica tus residuos o la cantidad de metano que necesitas y cómo vas a usar el gas. La herramienta calcula el tamaño del biodigestor, la inversión, la TIR, el VPN y el tiempo de recuperación. Cada valor por defecto viene de una fuente citada y puedes cambiarlo.</p>
+      <p>Indica tus residuos, lodos o efluentes, o la cantidad de metano que necesitas, y cómo vas a usar el gas. La herramienta calcula el tamaño del biodigestor, la inversión, la TIR, el VPN y el tiempo de recuperación. Cada valor por defecto viene de una fuente citada y puedes cambiarlo.</p>
     </div>
   </section>
 
@@ -206,7 +214,7 @@ footer{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
           <button type="button" data-uso="elec">Generar electricidad</button>
         </div>
         <div id="usoBox"></div>
-        <label class="f"><span>Costo de disposición que dejas de pagar <i class="nosrc">tu dato</i></span><div class="unit"><input type="number" min="0" step="any" data-k="disp" inputmode="decimal"><em>COP/t</em></div><div class="hint">Lo que pagas hoy por tonelada al gestor o a la empresa de aseo. Si no lo sabes, déjalo en 0.</div></label>
+        <label class="f"><span>Costo de disposición que dejas de pagar <i class="nosrc">tu dato</i></span><div class="unit"><input type="number" min="0" step="any" data-k="disp" inputmode="decimal"><em>COP/t</em></div><div class="hint">Lo que pagas hoy por tonelada de residuo sólido o lodo al gestor o a la empresa de aseo. Si no lo sabes, déjalo en 0.</div></label>
       </div>
       <div class="sec">
         <h2><span class="num">3</span>Inversión y financiación</h2>
@@ -276,26 +284,55 @@ const SOURCES=[
  ['S25','Decreto 895 de 2022 (reglamenta los arts. 11 a 14 de la Ley 1715 de 2014, modificados por la Ley 2099 de 2021). Deducción en renta del 50 % de la inversión en un periodo no mayor de 15 años; tope anual del 50 % de la renta líquida.','https://normograma.dian.gov.co/dian/compilacion/docs/decreto_0895_2022.htm'],
  ['S26','Función Pública. Decreto reglamentario de la Ley 1715 (art. 14): depreciación acelerada con tasa global anual no mayor de 33,33 %.','https://funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=187366'],
  ['S27','PwC Colombia (2025). Incentivos tributarios energéticos: exclusión del 19 % de IVA, exención de aranceles, deducción del 50 % y depreciación acelerada.','https://www.pwc.com/co/es/advisory/ESG/2025/brochures/v2/br-incentivos-tributarios-2025.pdf'],
- ['S28','Universidad EAN (tesis). Biodigestor de geomembrana: vida útil de hasta diez años con manejo adecuado (Sánchez et al., 2011). Se usa como horizonte y vida útil por defecto.','https://repository.universidadean.edu.co/server/api/core/bitstreams/74499d8e-e6c1-458c-a9cc-aa5ac31d78bd/content']
+ ['S28','Universidad EAN (tesis). Biodigestor de geomembrana: vida útil de hasta diez años con manejo adecuado (Sánchez et al., 2011). Se usa como horizonte y vida útil por defecto.','https://repository.universidadean.edu.co/server/api/core/bitstreams/74499d8e-e6c1-458c-a9cc-aa5ac31d78bd/content'],
+ ['S29','Song, Y. et al. (2023). Microbiological and Technological Insights on Anaerobic Digestion of Animal Manure: A Review. Fermentation, 9(5), 436. Tabla 1: estiércol bovino ST 5–12 %, SV 75–95 % de ST, TRH 20–30 d, 0,15–0,30 L CH₄/g SV; porcino ST 5–25 %, SV 78–80 %, TRH 20–40 d, 0,20–0,35; gallinaza ST 20–45 %, SV 70–85 %, TRH mayor de 30 d, 0,20–0,40. Se usan los puntos medios (cálculo propio) y 30 d para la gallinaza.','https://www.mdpi.com/2311-5637/9/5/436'],
+ ['S30','Calabrò, P. S.; Elbeshbishy, E.; Laqa Kakar, F.; Zema, D. A. (2024). A short bibliographic review concerning biomethane production from wastewater sludge. Waste Management & Research. Rendimientos medios en reactores continuos y plantas reales: lodo primario 0,425 (IC 95 %: 0,275–0,575), lodo mixto 0,296 (0,264–0,328) y lodo activado 0,176 (0,129–0,223) Nm³ CH₄/kg SV.','https://iris.unirc.it//retrieve/handle/20.500.12318/149387/428539/Calabro_2024_WMR_A%20short_post-print.pdf'],
+ ['S31','Molecules (2020), 25(2):310, tabla 2. Lodo activado espesado: ST 3,93 %, SV/ST 80,9 %. Lodo mixto: ST 3,94 %, SV/ST 86,0 %.','https://pmc.ncbi.nlm.nih.gov/articles/PMC7024389/table/molecules-25-00310-t002'],
+ ['S32','Sludge Disposal, módulo 9 de un curso de tratamiento de aguas residuales (el mismo texto aparece en las notas del curso CE 523 de Iowa State University). Lodo primario crudo: 6–8 % de sólidos, de los cuales 60–80 % son volátiles. Se usan los puntos medios.','https://www.scribd.com/document/373940145/Sludge-Disposal-doc'],
+ ['S33','Grady, C. P. L.; Daigger, G. T.; Lim, H. C. Biological Wastewater Treatment, capítulo 13 (notas del curso CE 421/521, Iowa State University). La digestión anaerobia de alta tasa usa TRH de 15 a 20 días; 1 kg de DQO equivale a 0,35 m³ de metano en condiciones normales.','https://home.engineering.iastate.edu/tge/ce421-521/gc13.pdf'],
+ ['S34','Patente de EE. UU. 9 845 260. Treatment of municipal wastewater with anaerobic digestion. Los digestores municipales típicos operan con TRH de 25 días y una carga de 1,6 kg SV/m³·día.','https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9845260'],
+ ['S35','Meneses Quelal, O.; Pilamunga Hurtado, D. (2023). Anaerobic Fermentation of Slaughterhouse Waste—Codigestion with Wheat Straw to Determine Methane Biochemical Potential and Kinetic Analysis. Fermentation, 9, 726. Contenido ruminal: ST 9,6 %, SV 70,7 %; monodigestión de 232 a 251 mL CH₄/g SV según la relación inóculo/sustrato (se usa 239,3, relación 1:1).','https://mdpi-res.com/d_attachment/fermentation/fermentation-09-00726/article_deploy/fermentation-09-00726.pdf'],
+ ['S36','van Lier, J. B. (2012). CIE4485 Wastewater Treatment, lección 8: Anaerobic treatment / UASB design base. TU Delft OpenCourseWare. Reactores anaerobios de alta tasa: capacidad de carga de 10 a 35 kg DQO/m³·d; 100 kg de DQO producen 35 m³ de CH₄.','https://ocw.tudelft.nl/wp-content/uploads/8._Anaerobic_Treatment_Intro_UASB_design_base.pdf'],
+ ['S37','EPA de EE. UU., 40 CFR parte 98, subparte II, tabla II-1 (valores por defecto del IPCC 2006). B₀ = 0,25 kg CH₄/kg DQO; factor de conversión de metano de un reactor anaerobio = 0,8.','https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-98/subpart-II/appendix-Table%20II-1%20to%20Subpart%20II%20of%20Part%2098'],
+ ['S38','Durán, M. F.; Sanabria, J.; Gutiérrez, N. (2015). Evaluación de la producción de metano en la digestión anaerobia de vinazas pretratadas con ozono. Revista EIA, 12(24), 167–177. Vinaza de los ingenios del valle del río Cauca: 156 g DQO/L (Caicedo, 2010); se generan de 0,8 a 3,0 L de vinaza por litro de etanol.','https://dialnet.unirioja.es/descarga/articulo/6069877.pdf'],
+ ['S39','Chatzipaschali, A. A.; Stamatis, A. G. (2012). Biotechnological Utilization with a Focus on Anaerobic Treatment of Cheese Whey: Current Status and Prospects. Energies, 5(9), 3492–3525. Suero de quesería: DQO de 50 000 a 80 000 ppm y DBO de 40 000 a 60 000 ppm. Se usa el punto medio (65 kg/m³).','https://www.mdpi.com/1996-1073/5/9/3492'],
+ ['S40','Yacob, S. et al. (2005). Baseline study of methane emission from anaerobic ponds of palm oil mill effluent treatment. Science of the Total Environment (copia en el registro MDL de la CMNUCC). Efluente de planta de palma (POME): DBO promedio de 25 000 mg/L y DQO de 50 000 mg/L.','https://cdm.unfccc.int/Projects/DB/DNV-CUK1186564216.66/ReviewInitialComments/SRM0VDO6F8OJ2GD8038A5URMV7Y0AY']
 ];
 const SRC_NUM=Object.fromEntries(SOURCES.map((s,i)=>[s[0],i+1]));
 
 /* ================= Sustratos ================= */
 const SUBS={
-  fvw:{name:'Frutas y verduras',desc:'Plazas de mercado y centrales de abastos.',ts:13,vs:89,bmp:364,rng:'ST 8–18 % · SV 86–92 % · BMP 288–516',src:['S1','S2','S3']},
-  fw:{name:'Restos de comida',desc:'Restaurantes, casinos y hoteles.',ts:18.4,vs:94.1,bmp:480,rng:'ST 14–39 % · SV 85–98 % · BMP 270–642',src:['S4','S5','S6']},
-  cafe:{name:'Pulpa de café',desc:'Beneficio húmedo del café.',ts:null,vs:null,bmp:314,rng:'No encontramos ST y SV publicados confiables: usa tu análisis',src:['S7'],lab:true},
-  otro:{name:'Otro residuo (con análisis)',desc:'',ts:null,vs:null,bmp:null,rng:'Ingresa los tres valores de tu análisis',src:[],lab:true}
+  fvw:{g:'Residuos de alimentos',name:'Frutas y verduras',desc:'Plazas de mercado y centrales de abastos.',ts:13,vs:89,bmp:364,olr:2.0,hrt:20,rng:'ST 8–18 % · SV 86–92 % · BMP 288–516',src:['S1','S2','S3'],psrc:['S10','S11']},
+  fw:{g:'Residuos de alimentos',name:'Restos de comida',desc:'Restaurantes, casinos y hoteles.',ts:18.4,vs:94.1,bmp:480,olr:2.0,hrt:20,rng:'ST 14–39 % · SV 85–98 % · BMP 270–642',src:['S4','S5','S6'],psrc:['S10','S11']},
+  bov:{g:'Estiércoles',name:'Estiércol bovino',desc:'Ganado de leche o de carne.',ts:8.5,vs:85,bmp:225,hrt:25,rng:'ST 5–12 % · SV 75–95 % · CH₄ 150–300 · TRH 20–30 d',src:['S29']},
+  por:{g:'Estiércoles',name:'Estiércol porcino (porcinaza)',desc:'Granjas porcícolas.',ts:15,vs:79,bmp:275,hrt:30,rng:'ST 5–25 % · SV 78–80 % · CH₄ 200–350 · TRH 20–40 d',src:['S29']},
+  gal:{g:'Estiércoles',name:'Gallinaza',desc:'Excretas de aves.',ts:32.5,vs:77.5,bmp:300,hrt:30,rng:'ST 20–45 % · SV 70–85 % · CH₄ 200–400 · TRH mayor de 30 d',src:['S29']},
+  lp:{g:'Lodos de PTAR',name:'Lodo primario',desc:'Sedimentadores primarios de la PTAR.',ts:7,vs:70,bmp:425,fe:false,olr:1.6,hrt:20,rng:'ST 6–8 % · SV 60–80 % · CH₄ 275–575 (IC 95 %)',src:['S32','S30'],psrc:['S34','S33']},
+  ls:{g:'Lodos de PTAR',name:'Lodo secundario (activado, espesado)',desc:'Purga del proceso de lodos activados, espesada.',ts:3.93,vs:80.9,bmp:176,fe:false,olr:1.6,hrt:20,rng:'CH₄ 129–223 (IC 95 %)',src:['S31','S30'],psrc:['S34','S33']},
+  lm:{g:'Lodos de PTAR',name:'Lodo mixto (primario + secundario)',desc:'Mezcla espesada de ambos lodos.',ts:3.94,vs:86,bmp:296,fe:false,olr:1.6,hrt:20,rng:'CH₄ 264–328 (IC 95 %)',src:['S31','S30'],psrc:['S34','S33']},
+  rum:{g:'Matadero y agroindustria',name:'Contenido ruminal',desc:'Plantas de beneficio de ganado.',ts:9.6,vs:70.7,bmp:239.3,rng:'BMP 232–251 según el ensayo',src:['S35'],psrc:['S11']},
+  cafe:{g:'Matadero y agroindustria',name:'Pulpa de café',desc:'Beneficio húmedo del café.',ts:null,vs:null,bmp:314,rng:'No encontramos ST y SV publicados confiables: usa tu análisis',src:['S7'],psrc:['S11'],lab:true},
+  vin:{g:'Efluentes líquidos (por DQO)',kind:'liq',name:'Vinaza de destilería',desc:'Destilerías de etanol de caña.',dqo:156,rng:'Ingenios del valle del río Cauca',src:['S38']},
+  sue:{g:'Efluentes líquidos (por DQO)',kind:'liq',name:'Suero de leche',desc:'Queserías.',dqo:65,rng:'DQO 50–80 kg/m³',src:['S39']},
+  pome:{g:'Efluentes líquidos (por DQO)',kind:'liq',name:'Efluente de planta de palma (POME)',desc:'Plantas de beneficio de palma de aceite.',dqo:50,rng:'DBO promedio 25 kg/m³',src:['S40']},
+  oliq:{g:'Efluentes líquidos (por DQO)',kind:'liq',name:'Otro efluente (con DQO medida)',desc:'',dqo:null,rng:'Ingresa la DQO de tu análisis',src:[],lab:true},
+  otro:{g:'Otro',name:'Otro residuo sólido (con análisis)',desc:'',ts:null,vs:null,bmp:null,rng:'Ingresa los tres valores de tu análisis',src:[],psrc:['S11'],lab:true}
 };
 
 /* ================= Parámetros avanzados ================= */
 const ADV=[
  ['Proceso',[
-  ['fEsc','Fracción del BMP lograda a escala real',0.80,'—',['S9','S8'],'0,80 en piloto; 0,89–0,94 medida en plantas reales. Se usa el valor conservador.'],
+  ['fEsc','Fracción del BMP lograda a escala real',0.80,'—',['S9','S8'],'0,80 en piloto; 0,89–0,94 medida en plantas reales. Se usa el valor conservador. No se aplica a los lodos: su rendimiento ya viene de reactores continuos.'],
   ['xCH4','Metano en el biogás',60,'%',['S7','S11'],'Rango típico 55–65 %; punto medio.'],
-  ['OLR','Carga orgánica máxima',2.0,'kg SV/m³·d',['S10'],'Monodigestión sin estabilizantes: hasta 2,0.'],
-  ['HRT','Tiempo de retención hidráulico',20,'días',['S11'],'Estable entre 12 y 20 días.'],
+  ['OLR','Carga orgánica (reemplaza la de cada residuo)',null,'kg SV/m³·d',null,'Vacío: alimentos 2,0 y lodos 1,6. Los demás residuos no tienen un valor publicado y se dimensionan por tiempo de retención.'],
+  ['HRT','Tiempo de retención (reemplaza el de cada residuo)',null,'días',null,'Vacío: se usa el de cada residuo. Con varios residuos manda el mayor.'],
+  ['hrtGen','Tiempo de retención para residuos sin valor propio',20,'días',['S11'],'Contenido ruminal, pulpa de café y otros residuos sólidos.'],
   ['tsFeed','Sólidos totales máximos en la alimentación',8,'% ST',['S11'],'Por encima de 8 % el desempeño cae; se diluye con agua.']
+ ]],
+ ['Efluentes líquidos',[
+  ['yCOD','Metano por kg de DQO convertida',0.35,'Nm³/kg DQO',['S36','S33'],''],
+  ['mcf','Fracción de la DQO que se convierte en metano',0.8,'—',['S37'],'Factor del IPCC para reactor anaerobio.'],
+  ['olrCOD','Carga orgánica del reactor',10,'kg DQO/m³·d',['S36'],'Extremo bajo del rango 10–35 de los reactores de alta tasa.']
  ]],
  ['Energía',[
   ['pciCH4','Poder calorífico inferior del metano',35.88,'MJ/Nm³',['S12'],''],
@@ -333,7 +370,7 @@ const ADV=[
 ];
 const ADV_DEF=Object.fromEntries(ADV.flatMap(g=>g[1].map(p=>[p[0],p[2]])));
 
-const DEF={mode:'residuo',rows:[{type:'fvw',tpd:1,custom:false,ts:'',vs:'',bmp:''}],meta:{type:'fvw',ch4:30,custom:false,ts:'',vs:'',bmp:''},
+const DEF={ver:2,mode:'residuo',rows:[{type:'fvw',tpd:1,custom:false,ts:'',vs:'',bmp:'',dqo:''}],meta:{type:'fvw',ch4:30,custom:false,ts:'',vs:'',bmp:'',dqo:''},
   uso:'glp',glpPrecio:4808,glpCons:'',tarifa:904,contrib:true,elecCons:'',excPrecio:0,disp:0,
   capexMode:'ref',capexQuote:'',ley1715:false,fin:0,plazo:5,tInt:18.89,tDesc:18.89,horiz:10,adv:{...ADV_DEF}};
 
@@ -352,12 +389,13 @@ const ICON={warn:'<svg class="i" width="16" height="16" viewBox="0 0 24 24" fill
 
 /* ================= Estado ================= */
 let S;
-try{const raw=JSON.parse(localStorage.getItem('biogaslab-v1')||'null');S=raw&&typeof raw==='object'?{...structuredClone(DEF),...raw,adv:{...ADV_DEF,...(raw.adv||{})}}:structuredClone(DEF)}catch(e){S=structuredClone(DEF)}
+try{const raw=JSON.parse(localStorage.getItem('biogaslab-v1')||'null');S=raw&&typeof raw==='object'?{...structuredClone(DEF),...raw,adv:{...ADV_DEF,...(raw.adv||{})}}:structuredClone(DEF);if(raw&&raw.ver!==2){S.adv.OLR=null;S.adv.HRT=null;S.ver=2}}catch(e){S=structuredClone(DEF)}
 if(!Array.isArray(S.rows)||!S.rows.length)S.rows=structuredClone(DEF.rows);
+S.rows=S.rows.filter(r=>r&&SUBS[r.type]);if(!S.rows.length)S.rows=structuredClone(DEF.rows);if(!S.meta||!SUBS[S.meta.type])S.meta=structuredClone(DEF.meta);
 const save=()=>{try{localStorage.setItem('biogaslab-v1',JSON.stringify(S))}catch(e){}};
 
 /* ================= Cálculo ================= */
-function subProps(r){const b=SUBS[r.type]||SUBS.otro;const use=r.custom||b.lab;return {ts:use?numv(r.ts)??b.ts:b.ts,vs:use?numv(r.vs)??b.vs:b.vs,bmp:use?numv(r.bmp)??b.bmp:b.bmp}}
+function subProps(r){const b=SUBS[r.type]||SUBS.otro;const use=r.custom||b.lab;const g=f=>use?numv(r[f])??b[f]:b[f];return {kind:b.kind||'sol',ts:g('ts'),vs:g('vs'),bmp:g('bmp'),dqo:g('dqo'),fe:b.fe!==false,olr:b.olr??null,hrt:b.hrt??null}}
 function tubCostPerM3(x){x=clamp(x,10,40);return 0.0672*x*x-5.8422*x+190.96}
 function irr(flows){const f=r=>flows.reduce((s,c,t)=>s+c/Math.pow(1+r,t),0);let lo=-0.99,hi=10,flo=f(lo),fhi=f(hi);if(!isFinite(flo)||!isFinite(fhi)||flo*fhi>0)return null;for(let k=0;k<200;k++){const m=(lo+hi)/2,fm=f(m);if(Math.abs(fm)<1e-6)return m;if(flo*fm<0){hi=m;fhi=fm}else{lo=m;flo=fm}}return (lo+hi)/2}
 const npv=(flows,r)=>flows.reduce((s,c,t)=>s+c/Math.pow(1+r,t),0);
@@ -366,32 +404,40 @@ function payback(flows){let acc=flows[0];if(acc>=0)return 0;for(let t=1;t<flows.
 function compute(st,k={}){
   const A=st.adv,K={capex:1,ch4:1,price:1,om:1,...k},W=[];
   // 1. Residuos
-  let rows;
+  let rows;const okSol=p=>p.ts>0&&p.vs>0&&p.bmp>0,okLiq=p=>p.dqo>0;
   if(st.mode==='meta'){
     const p=subProps(st.meta),target=numv(st.meta.ch4);
-    if(p.ts==null||p.vs==null||p.bmp==null||!(p.ts>0&&p.vs>0&&p.bmp>0))return {err:'Faltan los sólidos totales, los sólidos volátiles o el BMP del residuo. Ingrésalos desde tu análisis de laboratorio.'};
+    if(p.kind==='liq'?!okLiq(p):!okSol(p))return {err:p.kind==='liq'?'Falta la DQO del efluente. Ingrésala desde tu análisis de laboratorio.':'Faltan los sólidos totales, los sólidos volátiles o el BMP del residuo. Ingrésalos desde tu análisis de laboratorio.'};
     if(!(target>0))return {err:'Indica cuántos m³ de metano al día necesitas.'};
-    const svReq=target/(p.bmp/1000*A.fEsc);rows=[{type:st.meta.type,tpd:svReq/(p.ts/100*p.vs/100)/1000,p}];
+    const q=p.kind==='liq'?target/(p.dqo*A.yCOD*A.mcf):target/(p.bmp/1000*(p.fe?A.fEsc:1))/(p.ts/100*p.vs/100)/1000;
+    rows=[{type:st.meta.type,q,p}];
   }else{
-    rows=st.rows.map(r=>({type:r.type,tpd:numv(r.tpd)||0,p:subProps(r)}));
-    if(rows.some(r=>r.tpd>0&&(r.p.ts==null||r.p.vs==null||r.p.bmp==null)))return {err:'Para pulpa de café u otro residuo ingresa sólidos totales, sólidos volátiles y BMP de tu análisis de laboratorio.'};
-    if(!rows.some(r=>r.tpd>0))return {err:'Indica cuántas toneladas por día de residuo tienes.'};
+    rows=st.rows.map(r=>({type:r.type,q:numv(r.tpd)||0,p:subProps(r)}));
+    if(rows.some(r=>r.q>0&&r.p.kind==='liq'&&!okLiq(r.p)))return {err:'Ingresa la DQO del efluente (kg/m³) desde tu análisis de laboratorio.'};
+    if(rows.some(r=>r.q>0&&r.p.kind!=='liq'&&!okSol(r.p)))return {err:'Para pulpa de café u otro residuo ingresa sólidos totales, sólidos volátiles y BMP de tu análisis de laboratorio.'};
+    if(!rows.some(r=>r.q>0))return {err:'Indica la cantidad diaria de residuo o de efluente.'};
   }
-  let wet=0,TS=0,VS=0,CH4=0;
-  for(const r of rows){const m=r.tpd*1000,ts=m*r.p.ts/100,vs=ts*r.p.vs/100;wet+=m;TS+=ts;VS+=vs;CH4+=vs*r.p.bmp/1000*A.fEsc}
+  let wet=0,TS=0,VS=0,CH4=0,vOLR=0,hrtMax=0,liqQ=0,COD=0;
+  for(const r of rows){if(!(r.q>0))continue;const p=r.p;
+    if(p.kind==='liq'){const c=r.q*p.dqo;liqQ+=r.q;COD+=c;CH4+=c*A.yCOD*A.mcf}
+    else{const m=r.q*1000,ts=m*p.ts/100,vs=ts*p.vs/100;wet+=m;TS+=ts;VS+=vs;CH4+=vs*p.bmp/1000*(p.fe?A.fEsc:1);
+      const olr=A.OLR??p.olr;if(olr>0)vOLR+=vs/olr;hrtMax=Math.max(hrtMax,A.HRT??p.hrt??A.hrtGen)}}
+  const hasSol=wet>0,hasLiq=COD>0;
   const CH4k=CH4*K.ch4,biogas=CH4k/(A.xCH4/100);
-  // 2. Biodigestor
-  const feed=Math.max(wet,TS/(A.tsFeed/100)),water=Math.max(0,feed-wet)/1000,Q=feed/1000;
-  const vOLR=VS/A.OLR,vHRT=Q*A.HRT,V=Math.max(vOLR,vHRT);
-  let n=Math.max(1,Math.ceil(V/40)),vu=V/n;if(vu<10){vu=10;n=1;W.push(['info',`El volumen calculado (${n1.format(V)} m³) es menor que el rango de la referencia de costos (10–40 m³); se costea un biodigestor de 10 m³.`])}
-  if(n>10)W.push(['warn',`Se necesitan ${n} biodigestores tubulares de ${n1.format(vu)} m³. A esta escala conviene evaluar un tanque agitado o una laguna cubierta y pedir cotización: la referencia de costos es para unidades de 10–40 m³.`]);
+  // 2. Biodigestor (sólidos) y reactor (efluentes)
+  const feed=hasSol?Math.max(wet,TS/(A.tsFeed/100)):0,water=Math.max(0,feed-wet)/1000,Q=feed/1000;
+  const vHRT=Q*hrtMax,V=Math.max(vOLR,vHRT),vLiq=hasLiq?COD/A.olrCOD:0;
+  let n=0,vu=0;
+  if(hasSol){n=Math.max(1,Math.ceil(V/40));vu=V/n;if(vu<10){vu=10;n=1;W.push(['info',`El volumen calculado (${n1.format(V)} m³) es menor que el rango de la referencia de costos (10–40 m³); se costea un biodigestor de 10 m³.`])}
+    if(n>10)W.push(['warn',`Se necesitan ${n} biodigestores tubulares de ${n1.format(vu)} m³. A esta escala conviene evaluar un tanque agitado o una laguna cubierta y pedir cotización: la referencia de costos es para unidades de 10–40 m³.`])}
+  const needQuote=hasLiq&&!(st.capexMode==='quote'&&numv(st.capexQuote)>0);
   // 3. Energía
   const eLHV=CH4k*A.pciCH4/3.6,eHHV=CH4k*A.pcsCH4/3.6;
   const glpKgD=CH4k*A.pciCH4/A.pciGLP*A.effRel;
   const elKWhD=eHHV*A.etaEl/100,PkW=elKWhD/A.horas;
   // 4. Inversión
   const fUSD19=A.cpiNow/A.cpi2019,fUSD21=A.cpiNow/A.cpi2021;
-  const usdDig=n*(tubCostPerM3(vu)*vu+A.labUnit+A.logUnit+A.pozas)*fUSD19;
+  const usdDig=hasSol?n*(tubCostPerM3(vu)*vu+A.labUnit+A.logUnit+A.pozas)*fUSD19:0;
   const usdGen=st.uso==='elec'?PkW*A.usdKW*fUSD21:0;
   const copDig=usdDig*A.trm,copGen=usdGen*A.trm,equip=copDig+copGen,obra=equip*A.obra/100,impr=(equip+obra)*A.imprev/100;
   const preIVA=equip+obra+impr,ivaV=st.ley1715?0:preIVA*A.iva/100;
@@ -399,7 +445,7 @@ function compute(st,k={}){
   if(st.capexMode==='quote'&&numv(st.capexQuote)>0){capex=numv(st.capexQuote);capexBase=st.ley1715?capex:capex/(1+A.iva/100);quote=true}
   capex*=K.capex;capexBase*=K.capex;
   if(st.uso==='elec'&&PkW<100&&!quote)W.push(['warn',`La potencia (${n1.format(PkW)} kW) está por debajo del rango de la referencia de costo del motor (100 kW a 1,1 MW). En equipos pequeños el costo por kW suele ser distinto: pide cotización.`]);
-  if(!quote&&A.obra===0&&A.imprev===0)W.push(['info','La inversión de referencia no incluye obra civil, ingeniería ni imprevistos porque no encontramos un valor publicado confiable. Agrégalos en los supuestos o usa tu cotización.']);
+  if(!quote&&!needQuote&&A.obra===0&&A.imprev===0)W.push(['info','La inversión de referencia no incluye obra civil, ingeniería ni imprevistos porque no encontramos un valor publicado confiable. Agrégalos en los supuestos o usa tu cotización.']);
   // 5. Ingresos y costos (año 1)
   const dias=A.dias;let rev=0,used=1,prodLabel='';
   if(st.uso==='glp'){
@@ -417,6 +463,8 @@ function compute(st,k={}){
   const omFix=(quote?capexBase:preIVA*K.capex)*A.omFix/100;
   const omEng=st.uso==='elec'?elKWhD*(CH4k?1:0)*dias*A.omEng*fUSD21*A.trm:0;
   const opex=(omFix+omEng+A.personal*12+water*dias*A.agua)*K.om;
+  const base={rows,wet,TS,VS,CH4:CH4k,biogas,feed,water,Q,vOLR,vHRT,V,n,vu,vLiq,liqQ,COD,hasSol,hasLiq,hrtMax,eLHV,glpKgD,elKWhD,PkW,rev,dispRev,used,prodLabel,W};
+  if(needQuote)return {...base,needQuote:true};
   // 6. Flujo de caja
   const fin=finance(st,A,capex,capexBase,rev,opex);
   const unlev=finance({...st,fin:0},A,capex,capexBase,rev,opex);
@@ -425,7 +473,7 @@ function compute(st,k={}){
   let pvC=capex,pvG=0;for(let t=1;t<=st.horiz;t++){pvC+=opex*Math.pow(1+A.infl/100,t-1)/Math.pow(1+r,t);pvG+=CH4k*dias/Math.pow(1+r,t)}
   const lcom=pvG>0?pvC/pvG:null;
   const usdKWeq=st.uso==='elec'&&PkW>0?(capex/A.trm)/PkW:null,irenaLo=2570*A.cpiNow/A.cpi2010,irenaHi=6100*A.cpiNow/A.cpi2010;
-  return {rows,wet,TS,VS,CH4:CH4k,biogas,feed,water,Q,vOLR,vHRT,V,n,vu,eLHV,glpKgD,elKWhD,PkW,usdDig,usdGen,copDig,copGen,equip,obra,impr,preIVA,ivaV,capex,capexBase,quote,rev,dispRev,opex,omFix,omEng,used,prodLabel,W,
+  return {...base,usdDig,usdGen,copDig,copGen,equip,obra,impr,preIVA,ivaV,capex,capexBase,quote,opex,omFix,omEng,
     flows:fin.flows,rowsF:fin.rows,loan:fin.loan,irr:irr(fin.flows),npv:npv(fin.flows,r),pb:payback(fin.flows),
     pIrr:irr(unlev.flows),pNpv:npv(unlev.flows,r),lcom,usdKWeq,irenaLo,irenaHi};
 }
@@ -453,21 +501,24 @@ function renderInputs(){
   document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===S.mode));
   document.querySelectorAll('[data-uso]').forEach(b=>b.classList.toggle('on',b.dataset.uso===S.uso));
   document.querySelectorAll('[data-capex]').forEach(b=>b.classList.toggle('on',b.dataset.capex===S.capexMode));
-  const opts=t=>Object.entries(SUBS).map(([k,v])=>`<option value="${k}"${k===t?' selected':''}>${esc(v.name)}</option>`).join('');
-  const labFields=(r,mk)=>{const b=SUBS[r.type];if(!(r.custom||b.lab))return '';return `<div class="lab">${[['ts','ST','% '],['vs','SV','% ST'],['bmp','BMP','L CH₄/kg SV']].map(([f,l,u])=>`<label class="f"><span>${l}</span><div class="unit"><input type="number" min="0" step="any" inputmode="decimal" ${mk(f)} value="${esc(r[f]!==''?r[f]:(b[f]??''))}" placeholder="${b[f]==null?'análisis':''}"><em>${u}</em></div></label>`).join('')}</div>`};
-  const info=(r,pre,idx)=>{const b=SUBS[r.type];return `<div class="subinfo">${b.desc?`<span>${esc(b.desc)}</span>`:''}${b.lab?'':`<span>ST ${n1.format(b.ts)} % · SV ${n1.format(b.vs)} % de ST · BMP ${n0.format(b.bmp)} L CH₄/kg SV</span>`}<span class="muted">${esc(b.rng)}</span>${srcBtns(b.src)}${b.lab?'':`<button type="button" class="linkbtn" data-act="custom" data-pre="${pre}" data-i="${idx}">${r.custom?'Usar valores de referencia':'Usar mi análisis'}</button>`}</div>`};
+  const opts=t=>{const G={};for(const [k,v] of Object.entries(SUBS))(G[v.g]??=[]).push([k,v]);return Object.entries(G).map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(([k,v])=>`<option value="${k}"${k===t?' selected':''}>${esc(v.name)}</option>`).join('')}</optgroup>`).join('')};
+  const labFields=(r,mk)=>{const b=SUBS[r.type];if(!(r.custom||b.lab))return '';const F=b.kind==='liq'?[['dqo','DQO','kg/m³']]:[['ts','ST','%'],['vs','SV','% ST'],['bmp','CH₄','L/kg SV']];return `<div class="lab${F.length===1?' one':''}">${F.map(([f,l,u])=>`<label class="f"><span>${l}</span><div class="unit"><input type="number" min="0" step="any" inputmode="decimal" ${mk(f)} value="${esc(r[f]!==''?r[f]:(b[f]??''))}" placeholder="${b[f]==null?'análisis':''}"><em>${u}</em></div></label>`).join('')}</div>`};
+  const info=(r,pre,idx)=>{const b=SUBS[r.type],liq=b.kind==='liq';
+    const vals=b.lab?'':liq?`<span>DQO ${n0.format(b.dqo)} kg/m³</span>`:`<span>ST ${n1.format(b.ts)} % · SV ${n1.format(b.vs)} % de ST · CH₄ ${n0.format(b.bmp)} L/kg SV${b.fe===false?' medido en reactores continuos':''}</span>`;
+    const proc=liq?`<span class="muted">Reactor de alta tasa</span>`:`<span class="muted">${b.olr?`Carga ${n1.format(b.olr)} kg SV/m³·d · `:''}TRH ${b.hrt??S.adv.hrtGen} d${b.hrt?'':' (valor general)'}</span>`;
+    return `<div class="subinfo">${b.desc?`<span>${esc(b.desc)}</span>`:''}${vals}<span class="muted">${esc(b.rng)}</span>${proc}${srcBtns([...b.src,...(b.psrc||[])])}${b.lab?'':`<button type="button" class="linkbtn" data-act="custom" data-pre="${pre}" data-i="${idx}">${r.custom?'Usar valores de referencia':'Usar mi análisis'}</button>`}</div>`};
   if(S.mode==='residuo'){
-    $('#resBox').innerHTML=S.rows.map((r,i)=>`<div class="row-res"><div class="row-top"><label class="f"><span>Residuo ${S.rows.length>1?i+1:''}</span><select data-row="type" data-i="${i}">${opts(r.type)}</select></label><label class="f"><span>Cantidad</span><div class="unit"><input type="number" min="0" step="any" inputmode="decimal" data-row="tpd" data-i="${i}" value="${esc(r.tpd)}"><em>t/día</em></div></label><button type="button" class="btn btn-ghost icon-btn" data-act="rm" data-i="${i}" aria-label="Quitar residuo"${S.rows.length<2?' disabled style="visibility:hidden"':''}>${ICON.x}</button></div>${info(r,'row',i)}${labFields(r,f=>`data-row="${f}" data-i="${i}"`)}</div>`).join('')+(S.rows.length<4?`<button type="button" class="btn btn-secondary btn-sm" data-act="add" style="margin-top:10px">+ Agregar otro residuo</button>`:'');
+    $('#resBox').innerHTML=S.rows.map((r,i)=>`<div class="row-res"><div class="row-top"><label class="f"><span>Residuo ${S.rows.length>1?i+1:''}</span><select data-row="type" data-i="${i}">${opts(r.type)}</select></label><label class="f"><span>Cantidad</span><div class="unit"><input type="number" min="0" step="any" inputmode="decimal" data-row="tpd" data-i="${i}" value="${esc(r.tpd)}"><em>${SUBS[r.type].kind==='liq'?'m³/día':'t/día'}</em></div></label><button type="button" class="btn btn-ghost icon-btn" data-act="rm" data-i="${i}" aria-label="Quitar residuo"${S.rows.length<2?' disabled style="visibility:hidden"':''}>${ICON.x}</button></div>${info(r,'row',i)}${labFields(r,f=>`data-row="${f}" data-i="${i}"`)}</div>`).join('')+(S.rows.length<4?`<button type="button" class="btn btn-secondary btn-sm" data-act="add" style="margin-top:10px">+ Agregar otro residuo</button>`:'');
   }else{
     const r=S.meta;
-    $('#resBox').innerHTML=`<label class="f"><span>Metano que necesitas</span><div class="unit"><input type="number" min="0" step="any" inputmode="decimal" data-meta="ch4" value="${esc(r.ch4)}"><em>m³ CH₄/día</em></div></label><div class="row-res"><label class="f" style="margin-top:0"><span>Residuo que usarás</span><select data-meta="type">${opts(r.type)}</select></label>${info(r,'meta',0)}${labFields(r,f=>`data-meta="${f}"`)}</div>`;
+    $('#resBox').innerHTML=`<label class="f"><span>Metano que necesitas</span><div class="unit"><input type="number" min="0" step="any" inputmode="decimal" data-meta="ch4" value="${esc(r.ch4)}"><em>m³ CH₄/día</em></div></label><div class="row-res"><label class="f" style="margin-top:0"><span>Residuo o efluente que usarás</span><select data-meta="type">${opts(r.type)}</select></label>${info(r,'meta',0)}${labFields(r,f=>`data-meta="${f}"`)}</div>`;
   }
   $('#usoBox').innerHTML=S.uso==='glp'?
     `<div class="inline"><label class="f"><span>Precio del GLP ${srcBtns(['S20'])}</span><div class="unit"><input type="number" min="0" step="any" inputmode="decimal" data-k="glpPrecio" value="${esc(S.glpPrecio)}"><em>COP/kg</em></div></label><label class="f"><span>Tu consumo de GLP</span><div class="unit"><input type="number" min="0" step="any" inputmode="decimal" data-k="glpCons" value="${esc(S.glpCons)}" placeholder="opcional"><em>kg/mes</em></div></label></div><div class="hint">Un cilindro de 40 lb tiene 18,14 kg; uno de 100 lb, 45,36 kg.</div>`:
     `<div class="inline"><label class="f"><span>Tarifa de energía ${srcBtns(['S18'])}</span><div class="unit"><input type="number" min="0" step="any" inputmode="decimal" data-k="tarifa" value="${esc(S.tarifa)}"><em>COP/kWh</em></div></label><label class="f"><span>Tu consumo</span><div class="unit"><input type="number" min="0" step="any" inputmode="decimal" data-k="elecCons" value="${esc(S.elecCons)}" placeholder="opcional"><em>kWh/mes</em></div></label></div><label class="check"><input type="checkbox" data-k="contrib"${S.contrib?' checked':''}><span>Pago contribución de solidaridad (+20 %, usuarios comerciales e industriales) ${srcBtns(['S19'])}</span></label><label class="f"><span>Precio de venta de excedentes <i class="nosrc">tu dato</i></span><div class="unit"><input type="number" min="0" step="any" inputmode="decimal" data-k="excPrecio" value="${esc(S.excPrecio)}"><em>COP/kWh</em></div><div class="hint">Solo si tienes un acuerdo de venta de energía. Si no, déjalo en 0.</div></label>`;
   $('#quoteBox').innerHTML=S.capexMode==='quote'?`<label class="f"><span>Valor total de tu cotización</span><div class="unit"><input type="number" min="0" step="any" inputmode="decimal" data-k="capexQuote" value="${esc(S.capexQuote)}" placeholder="COP"><em>COP</em></div><div class="hint">Incluye equipos, obra, instalación e IVA (si aplica).</div></label>`:'';
   document.querySelectorAll('input[data-k]').forEach(el=>{const k=el.dataset.k;if(el.type==='checkbox')el.checked=!!S[k];else if(document.activeElement!==el)el.value=S[k]??''});
-  $('#advBox').innerHTML=ADV.map(([g,ps])=>`<div class="advgrp"><h4>${g}</h4>${ps.map(([k,l,d,u,src,note])=>`<div class="prow"><div><div class="pl">${esc(l)} ${srcBtns(src)}</div>${note?`<div class="pn">${esc(note)}</div>`:''}</div><div class="unit"><input type="number" step="any" inputmode="decimal" data-adv="${k}" value="${esc(S.adv[k])}" aria-label="${esc(l)}"><em>${esc(u)}</em></div></div>`).join('')}</div>`).join('');
+  $('#advBox').innerHTML=ADV.map(([g,ps])=>`<div class="advgrp"><h4>${g}</h4>${ps.map(([k,l,d,u,src,note])=>`<div class="prow"><div><div class="pl">${esc(l)} ${src?srcBtns(src):''}</div>${note?`<div class="pn">${esc(note)}</div>`:''}</div><div class="unit"><input type="number" step="any" inputmode="decimal" data-adv="${k}" value="${esc(S.adv[k])}"${d==null?' placeholder="por residuo"':''} aria-label="${esc(l)}"><em>${esc(u)}</em></div></div>`).join('')}</div>`).join('');
 }
 
 /* ================= Interfaz: resultados ================= */
@@ -475,37 +526,42 @@ let lastR=null;
 function renderResults(){
   const R=compute(S);lastR=R;const box=$('#results');
   if(R.err){box.innerHTML=`<div class="card empty"><p style="margin:0">${esc(R.err)}</p></div>`;return}
+  if(R.needQuote){box.innerHTML=`
+  <div class="card verdict">
+    <div class="vlabel">Falta el valor de la inversión</div>
+    <p class="vtext">Produces <b>${n1.format(R.CH4)} m³ de metano al día</b>${S.uso==='glp'?`, el equivalente a <b>${n0.format(R.glpKgD*S.adv.dias/12)} kg de GLP al mes</b>`:`, suficiente para <b>${n0.format(R.elKWhD*S.adv.dias/12)} kWh al mes</b>`}. Para calcular la TIR, el VPN y la recuperación con efluentes líquidos ingresa el valor de una cotización: no encontramos una referencia de costo publicada para reactores de alta tasa que podamos citar.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="l">Metano</div><div class="v">${n1.format(R.CH4)} m³/d</div><div class="s">biogás ${n1.format(R.biogas)} m³/d</div></div>
+      <div class="kpi"><div class="l">Ahorro del año 1</div><div class="v">${copM(R.rev)}</div><div class="s">${S.uso==='glp'?'en GLP':'en electricidad'}</div></div>
+      <div class="kpi"><div class="l">Reactor para efluentes</div><div class="v">${n0.format(R.vLiq)} m³</div><div class="s">${n0.format(R.COD)} kg DQO/día</div></div>
+      <div class="kpi"><div class="l">Siguiente paso</div><button type="button" class="btn hero-btn" data-capex="quote">Ingresar mi cotización</button></div>
+    </div>
+  </div>
+  <div class="warns">${R.W.map(([t,m])=>`<div class="wr ${t==='info'?'info':''}">${ICON[t==='info'?'info':'warn']}<span>${esc(m)}</span></div>`).join('')}</div>
+  ${prodCard(R)}`;cashData=sensData=null;return}
   const r=S.tDesc/100,good=R.npv>=0,hz=S.horiz;
   const pbTxt=R.pb==null?`no se recupera en ${hz} años`:R.pb===0?'se recupera de inmediato':`se recupera en <b>${n1.format(R.pb)} años</b>`;
   const irrTxt=R.irr==null?'no tiene TIR (los flujos no compensan la inversión)':`tiene una TIR de <b>${pct(R.irr)}</b>, ${R.irr>=r?'mayor':'menor'} que la tasa de descuento (${pct(r)})`;
-  const persp=S.fin>0?' (flujo del inversionista, con crédito)':'';
-  const usoTxt=S.uso==='glp'?'reemplazando GLP':'generando electricidad';
+    const usoTxt=S.uso==='glp'?'reemplazando GLP':'generando electricidad';
   const sens=sensitivity();
   box.innerHTML=`
   <div class="card verdict">
-    <div class="eyebrow">Resultado${esc(persp)}</div>
+    <div class="vlabel">${S.fin>0?'Flujo del inversionista, con crédito':'Flujo del proyecto, sin crédito'}</div>
     <p class="vtext">Con estos supuestos, ${usoTxt}, la inversión de <b>${copM(R.capex)}</b> ${pbTxt} y ${irrTxt}.</p>
     <div class="kpis">
       <div class="kpi"><div class="l">Inversión inicial</div><div class="v">${copM(R.capex)}</div><div class="s">${R.quote?'tu cotización':(S.ley1715?'sin IVA (Ley 1715)':'con IVA')}</div></div>
-      <div class="kpi ${R.irr!=null&&R.irr>=r?'good':'badv'}"><div class="l">TIR</div><div class="v">${R.irr==null?'—':pct(R.irr)}</div><div class="s">tasa de descuento ${pct(r)}</div></div>
-      <div class="kpi ${good?'good':'badv'}"><div class="l">VPN a ${hz} años</div><div class="v">${copM(R.npv)}</div><div class="s">${good?'crea valor':'destruye valor'} a ${pct(r)}</div></div>
+      <div class="kpi"><div class="l">TIR</div><div class="v">${R.irr==null?'—':pct(R.irr)}</div>${pill(R.irr!=null&&R.irr>=r,'supera la tasa','no supera la tasa')}</div>
+      <div class="kpi"><div class="l">VPN a ${hz} años</div><div class="v">${copM(R.npv)}</div>${pill(good,'crea valor','destruye valor')}</div>
       <div class="kpi"><div class="l">Recuperación</div><div class="v">${R.pb==null?'> '+hz+' años':n1.format(R.pb)+' años'}</div><div class="s">flujo acumulado sin descontar</div></div>
     </div>
-    <div class="warns">${R.W.map(([t,m])=>`<div class="wr ${t==='info'?'info':''}">${ICON[t==='info'?'info':'warn']}<span>${esc(m)}</span></div>`).join('')}</div>
   </div>
+  <div class="warns">${R.W.map(([t,m])=>`<div class="wr ${t==='info'?'info':''}">${ICON[t==='info'?'info':'warn']}<span>${esc(m)}</span></div>`).join('')}</div>
 
-  <div class="card"><div class="card-head"><h3>Producción y tamaño</h3><span class="note">Residuo total: ${n2.format(R.wet/1000)} t/día</span></div><div class="card-body"><div class="facts">
-    ${fact('Metano',n1.format(R.CH4)+' m³/día',`Biogás: ${n1.format(R.biogas)} m³/día al ${n0.format(S.adv.xCH4)} % de CH₄`)}
-    ${S.uso==='glp'?fact('GLP equivalente',n1.format(R.glpKgD)+' kg/día',R.prodLabel):fact('Electricidad',n0.format(R.elKWhD)+' kWh/día',`Motor de ${n1.format(R.PkW)} kW · ${R.prodLabel}`)}
-    ${fact('Volumen del biodigestor',n1.format(R.V)+' m³',`${R.n} unidad${R.n>1?'es':''} tubular${R.n>1?'es':''} de ${n1.format(R.vu)} m³ · ${R.vOLR>=R.vHRT?'limita la carga orgánica':'limita el tiempo de retención'}`)}
-    ${fact('Agua de dilución',n1.format(R.water)+' m³/día',`Para bajar la alimentación a ${n0.format(S.adv.tsFeed)} % de sólidos`)}
-    ${fact('Costo nivelado del metano',R.lcom==null?'—':cop(R.lcom)+'/m³',S.uso==='glp'?`El GLP equivale a ${cop(S.glpPrecio*S.adv.pciCH4/S.adv.pciGLP/S.adv.effRel)} por m³ de CH₄`:'Inversión y operación, antes de impuestos')}
-    ${S.mode==='meta'?fact('Residuo necesario',n2.format(R.wet/1000)+' t/día',esc(SUBS[S.meta.type].name)):''}
-  </div></div></div>
+  ${prodCard(R)}
 
   <div class="card"><div class="card-head"><h3>Inversión y costos</h3><span class="note">${R.quote?'Según tu cotización':'Referencias en dólares llevadas a hoy con el IPC de EE. UU. y la TRM'}</span></div><div class="card-body scroll">
     ${R.quote?`<p class="note" style="margin-top:0">Usas tu cotización de ${cop(numv(S.capexQuote))}. El desglose de referencia no aplica.</p>`:`<table class="t"><thead><tr><th>Concepto</th><th class="r">COP</th><th>Base</th></tr></thead><tbody>
-      <tr><td>Biodigestores tubulares (${R.n} × ${n1.format(R.vu)} m³) con reservorio, filtro de H₂S, instalación, logística y pozas</td><td class="r">${cop(R.copDig)}</td><td>${srcBtns(['S15','S17','S21'])}</td></tr>
+      ${R.hasSol?`<tr><td>Biodigestores tubulares (${R.n} × ${n1.format(R.vu)} m³) con reservorio, filtro de H₂S, instalación, logística y pozas</td><td class="r">${cop(R.copDig)}</td><td>${srcBtns(['S15','S17','S21'])}</td></tr>`:''}
       ${S.uso==='elec'?`<tr><td>Motogenerador de ${n1.format(R.PkW)} kW instalado</td><td class="r">${cop(R.copGen)}</td><td>${srcBtns(['S14','S17','S21'])}</td></tr>`:''}
       <tr><td>Obra civil y adecuación (${n1.format(S.adv.obra)} %)</td><td class="r">${cop(R.obra)}</td><td>${S.adv.obra?'tu dato':'<i class="nosrc">no incluida</i>'}</td></tr>
       <tr><td>Imprevistos e ingeniería (${n1.format(S.adv.imprev)} %)</td><td class="r">${cop(R.impr)}</td><td>${S.adv.imprev?'tu dato':'<i class="nosrc">no incluidos</i>'}</td></tr>
@@ -540,7 +596,21 @@ function renderResults(){
   </div></details></div>`;
   drawCash(R);drawSens(sens,R.npv);
 }
+const pill=(ok,a,b)=>`<span class="pill ${ok?'ok':'no'}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ok?'<path d="M5 12.5l4.5 4.5L19 7"/>':'<path d="M7 7l10 10M17 7L7 17"/>'}</svg>${ok?a:b}</span>`;
 const fact=(l,v,s)=>`<div class="fact"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+function prodCard(R){
+  const note=[R.hasSol?`Residuos sólidos: ${n2.format(R.wet/1000)} t/día`:'',R.hasLiq?`Efluentes: ${n1.format(R.liqQ)} m³/día`:''].filter(Boolean).join(' · ');
+  const metaSub=SUBS[S.meta.type];
+  return `<div class="card"><div class="card-head"><h3>Producción y tamaño</h3><span class="note">${note}</span></div><div class="card-body"><div class="facts">
+    ${fact('Metano',n1.format(R.CH4)+' m³/día',`Biogás: ${n1.format(R.biogas)} m³/día al ${n0.format(S.adv.xCH4)} % de CH₄`)}
+    ${S.uso==='glp'?fact('GLP equivalente',n1.format(R.glpKgD)+' kg/día',R.prodLabel):fact('Electricidad',n0.format(R.elKWhD)+' kWh/día',`Motor de ${n1.format(R.PkW)} kW · ${R.prodLabel}`)}
+    ${R.hasSol?fact('Volumen del biodigestor',n1.format(R.V)+' m³',`${R.n} unidad${R.n>1?'es':''} tubular${R.n>1?'es':''} de ${n1.format(R.vu)} m³ · ${R.vOLR>=R.vHRT?'limita la carga orgánica':`limita el tiempo de retención (${n0.format(R.hrtMax)} d)`}`):''}
+    ${R.hasSol?fact('Agua de dilución',n1.format(R.water)+' m³/día',`Para bajar la alimentación a ${n0.format(S.adv.tsFeed)} % de sólidos`):''}
+    ${R.hasLiq?fact('Reactor para efluentes',n0.format(R.vLiq)+' m³',`${n0.format(R.COD)} kg DQO/día a ${n0.format(S.adv.olrCOD)} kg DQO/m³·d`):''}
+    ${R.needQuote?'':fact('Costo nivelado del metano',R.lcom==null?'—':cop(R.lcom)+'/m³',S.uso==='glp'?`El GLP equivale a ${cop(S.glpPrecio*S.adv.pciCH4/S.adv.pciGLP/S.adv.effRel)} por m³ de CH₄`:'Inversión y operación, antes de impuestos')}
+    ${S.mode==='meta'?fact(metaSub.kind==='liq'?'Efluente necesario':'Residuo necesario',metaSub.kind==='liq'?n1.format(R.liqQ)+' m³/día':n2.format(R.wet/1000)+' t/día',esc(metaSub.name)):''}
+  </div></div></div>`;
+}
 function sensitivity(){
   const vars=[['Inversión','capex'],['Producción de metano','ch4'],[S.uso==='glp'?'Precio del GLP':'Tarifa de energía','price'],['Operación y mantenimiento','om']];
   return vars.map(([l,k])=>{const lo=compute(S,{[k]:0.8}),hi=compute(S,{[k]:1.2});return {l,lo:lo.err?0:lo.npv,hi:hi.err?0:hi.npv}}).sort((a,b)=>Math.abs(b.hi-b.lo)-Math.abs(a.hi-a.lo));
@@ -592,16 +662,16 @@ document.addEventListener('click',e=>{
   if(b.dataset.src){showSource(b.dataset.src);return}
   if(b.dataset.mode){S.mode=b.dataset.mode;update(true)}
   else if(b.dataset.uso){S.uso=b.dataset.uso;update(true)}
-  else if(b.dataset.capex){S.capexMode=b.dataset.capex;update(true)}
-  else if(b.dataset.act==='add'){S.rows.push({type:'fw',tpd:0.5,custom:false,ts:'',vs:'',bmp:''});update(true)}
+  else if(b.dataset.capex){S.capexMode=b.dataset.capex;update(true);if(S.capexMode==='quote')setTimeout(()=>{const q=$('[data-k=capexQuote]');if(q)q.focus()},60)}
+  else if(b.dataset.act==='add'){S.rows.push({type:'fw',tpd:0.5,custom:false,ts:'',vs:'',bmp:'',dqo:''});update(true)}
   else if(b.dataset.act==='rm'){S.rows.splice(+b.dataset.i,1);update(true)}
-  else if(b.dataset.act==='custom'){const r=b.dataset.pre==='meta'?S.meta:S.rows[+b.dataset.i];r.custom=!r.custom;if(r.custom){const d=SUBS[r.type];r.ts=d.ts??'';r.vs=d.vs??'';r.bmp=d.bmp??''}update(true)}
+  else if(b.dataset.act==='custom'){const r=b.dataset.pre==='meta'?S.meta:S.rows[+b.dataset.i];r.custom=!r.custom;if(r.custom){const d=SUBS[r.type];r.ts=d.ts??'';r.vs=d.vs??'';r.bmp=d.bmp??'';r.dqo=d.dqo??''}update(true)}
 });
 document.addEventListener('input',e=>{
   const el=e.target,v=el.type==='checkbox'?el.checked:el.value;
   if(el.dataset.k){S[el.dataset.k]=el.type==='checkbox'?v:(['glpCons','elecCons','capexQuote'].includes(el.dataset.k)?v:(v===''?0:Number(v)));update(false)}
-  else if(el.dataset.row){const r=S.rows[+el.dataset.i];if(el.dataset.row==='type'){r.type=v;r.custom=false;r.ts=r.vs=r.bmp='';update(true);return}if(el.dataset.row==='tpd')r.tpd=v;else r[el.dataset.row]=v;update(false)}
-  else if(el.dataset.meta){if(el.dataset.meta==='type'){S.meta.type=v;S.meta.custom=false;S.meta.ts=S.meta.vs=S.meta.bmp='';update(true);return}S.meta[el.dataset.meta]=v;update(false)}
+  else if(el.dataset.row){const r=S.rows[+el.dataset.i];if(el.dataset.row==='type'){r.type=v;r.custom=false;r.ts=r.vs=r.bmp=r.dqo='';update(true);return}if(el.dataset.row==='tpd')r.tpd=v;else r[el.dataset.row]=v;update(false)}
+  else if(el.dataset.meta){if(el.dataset.meta==='type'){S.meta.type=v;S.meta.custom=false;S.meta.ts=S.meta.vs=S.meta.bmp=S.meta.dqo='';update(true);return}S.meta[el.dataset.meta]=v;update(false)}
   else if(el.dataset.adv){const k=el.dataset.adv;S.adv[k]=v===''?ADV_DEF[k]:Number(v);update(false)}
 });
 $('#btnReset').onclick=()=>{S.adv={...ADV_DEF};S.glpPrecio=DEF.glpPrecio;S.tarifa=DEF.tarifa;S.tInt=DEF.tInt;S.tDesc=DEF.tDesc;S.horiz=DEF.horiz;update(true)};
@@ -609,7 +679,7 @@ function renderSources(){$('#srcList').innerHTML=SOURCES.map(([id,t,u],i)=>`<li 
 function showSource(id){const li=document.getElementById('src-'+id);if(!li)return;li.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});document.querySelectorAll('.srcs li.hl').forEach(x=>x.classList.remove('hl'));li.classList.add('hl');setTimeout(()=>li.classList.remove('hl'),2200)}
 $('#btnSrc').onclick=()=>$('#fuentes').scrollIntoView({behavior:'smooth'});
 $('#btnPrint').onclick=()=>window.print();
-$('#btnCsv').onclick=()=>{if(!lastR||lastR.err)return;const rows=[['Año','Ingresos','Costos','Intereses','Abono a capital','Impuesto','Flujo','Acumulado'],...lastR.rowsF.map(x=>[x.y,x.rev,x.op,x.int,x.prin,x.tax,x.cf,x.acc].map(v=>typeof v==='number'?String(Math.round(v)):v))];const csv='﻿'+rows.map(r=>r.join(';')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='flujo_caja_biogas.csv';document.body.append(a);a.click();a.remove()};
+$('#btnCsv').onclick=()=>{if(!lastR||lastR.err||lastR.needQuote)return;const rows=[['Año','Ingresos','Costos','Intereses','Abono a capital','Impuesto','Flujo','Acumulado'],...lastR.rowsF.map(x=>[x.y,x.rev,x.op,x.int,x.prin,x.tax,x.cf,x.acc].map(v=>typeof v==='number'?String(Math.round(v)):v))];const csv='﻿'+rows.map(r=>r.join(';')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='flujo_caja_biogas.csv';document.body.append(a);a.click();a.remove()};
 /* tema */
 const ui=(()=>{try{return JSON.parse(localStorage.getItem('biogaslab-ui')||'{}')||{}}catch(e){return {}}})();if(!['auto','light','dark'].includes(ui.theme))ui.theme='auto';
 const mq=matchMedia('(prefers-color-scheme: dark)');

@@ -42,9 +42,16 @@ Herramienta de prefactibilidad (orden de magnitud) para plantas de biogás con r
 ### Qué calcula
 
 - **Dos puntos de partida:** toneladas por día de residuo → metano, o metros cúbicos de metano por día que necesitas → residuo requerido.
-- **Residuos incluidos:** frutas y verduras (plazas de mercado), restos de comida, pulpa de café (con tu análisis) u otro residuo con ST, SV y BMP propios. Se pueden mezclar hasta cuatro.
+- **Sustratos incluidos**, cada uno con sus valores citados (se pueden mezclar hasta cuatro):
+  - Residuos de alimentos: frutas y verduras de plaza de mercado, restos de comida.
+  - Estiércoles: bovino, porcino (porcinaza) y gallinaza.
+  - Lodos de PTAR: primario, secundario (activado) y mixto.
+  - Matadero y agroindustria: contenido ruminal, pulpa de café (con tu análisis).
+  - Efluentes líquidos, calculados por caudal y DQO: vinaza, suero de leche y efluente de planta de palma (POME).
+  - Cualquier otro residuo u efluente con tu análisis de laboratorio.
 - **Uso del biogás:** reemplazo de GLP o generación eléctrica para autoconsumo.
-- **Diseño:** volumen del biodigestor (el mayor entre carga orgánica y tiempo de retención), número de unidades tubulares y agua de dilución.
+- **Diseño:** volumen del biodigestor (el mayor entre carga orgánica y tiempo de retención de cada sustrato), número de unidades tubulares, agua de dilución y volumen del reactor de alta tasa para efluentes.
+- **Efluentes líquidos:** la inversión se toma de tu cotización, porque no encontramos un costo publicado de reactores de alta tasa que se pueda citar.
 - **Finanzas:** inversión, ahorro anual, flujo de caja nominal con inflación, impuesto de renta incremental, crédito, VPN, TIR, recuperación, costo nivelado del metano y sensibilidad ±20 %.
 - **Ley 1715 de 2014:** exclusión de IVA, deducción del 50 % de la inversión y depreciación acelerada.
 
