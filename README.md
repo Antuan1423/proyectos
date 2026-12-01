@@ -2,6 +2,9 @@
 
 Proyectos de ingeniería de procesos.
 
+- [BiogásLab](#biogáslab): prefactibilidad de plantas de biogás con residuos orgánicos en Colombia.
+- [CompostLab](#compostlab): control del banco experimental de compostaje.
+
 ## CompostLab
 
 Aplicación web para el control de proyecto del banco experimental de compostaje: dos reactores de 10 L con residuos vegetales y gallinaza (Cartagena).
@@ -29,3 +32,28 @@ Una partida solo suma al subtotal si está seleccionada para compra, en estado �
 ### Uso local
 
 Descarga `compostlab/index.html` y ábrelo en Chrome, Edge o Firefox. No requiere instalación ni conexión a internet.
+
+## BiogásLab
+
+Herramienta de prefactibilidad (orden de magnitud) para plantas de biogás con residuos orgánicos, con precios de Colombia. Pensada para empresarios y productores: pocos datos de entrada y resultado inmediato.
+
+**Abrir la app:** https://antuan1423.github.io/proyectos/biogas/
+
+### Qué calcula
+
+- **Dos puntos de partida:** toneladas por día de residuo → metano, o metros cúbicos de metano por día que necesitas → residuo requerido.
+- **Residuos incluidos:** frutas y verduras (plazas de mercado), restos de comida, pulpa de café (con tu análisis) u otro residuo con ST, SV y BMP propios. Se pueden mezclar hasta cuatro.
+- **Uso del biogás:** reemplazo de GLP o generación eléctrica para autoconsumo.
+- **Diseño:** volumen del biodigestor (el mayor entre carga orgánica y tiempo de retención), número de unidades tubulares y agua de dilución.
+- **Finanzas:** inversión, ahorro anual, flujo de caja nominal con inflación, impuesto de renta incremental, crédito, VPN, TIR, recuperación, costo nivelado del metano y sensibilidad ±20 %.
+- **Ley 1715 de 2014:** exclusión de IVA, deducción del 50 % de la inversión y depreciación acelerada.
+
+### Fuentes y supuestos
+
+Cada valor por defecto tiene su fuente numerada (artículo, entidad o norma, con fecha) y se puede cambiar. Los valores sin fuente publicada confiable (obra civil, imprevistos, eficiencia relativa del quemador) están marcados y en cero o neutros hasta que el usuario los ingrese.
+
+La inversión de referencia se estima con la curva de costos de biodigestores tubulares de geomembrana del Programa Nacional de Biodigestores de Ecuador (10–40 m³) y el costo de motogeneradores de Cornell (100 kW a 1,1 MW), llevados a precios actuales con el IPC de EE. UU. y la TRM. **No reemplaza cotizaciones locales ni el diseño de ingeniería.**
+
+### Datos
+
+Los datos del proyecto se guardan solo en el navegador (localStorage). El flujo de caja se exporta en CSV.
