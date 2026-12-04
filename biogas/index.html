@@ -201,10 +201,6 @@ table.t{width:100%;border-collapse:collapse;font-size:13px;line-height:20px}
 .dl{font:500 12px var(--font);fill:var(--text)}
 
 /* Fuentes y pie */
-.srcs{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.srcs li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;font-size:13px;line-height:20px;padding:10px 12px;border-radius:var(--r-md);border:1px solid var(--border);transition:background .3s,border-color .3s}
-.srcs li b.id{display:inline-grid;place-items:center;height:22px;border-radius:var(--r-sm);background:var(--brand-soft);color:var(--brand-ink);font-size:12px;font-weight:600}
-.srcs li.hl{background:var(--brand-soft);border-color:var(--brand)}
 .srcs a{overflow-wrap:anywhere}
 footer{margin-top:28px;font-size:13px;line-height:20px;color:var(--text-3);text-align:center}
 
@@ -222,6 +218,27 @@ footer{margin-top:28px;font-size:13px;line-height:20px;color:var(--text-3);text-
 @media(max-width:600px){.wrap{padding:20px 16px 110px}.top{padding:10px 16px}.sec,.card-head,.card-body{padding-left:16px;padding-right:16px}.verdict{padding:18px}.vtext{font-size:17px;line-height:25px}.kpis{gap:10px}.kpi{padding:12px}.kpi .v{font-size:24px}.prow{grid-template-columns:minmax(0,1fr) 140px}.fig{height:260px}.lab{grid-template-columns:1fr 1fr}.duo .facts,.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fact .v{font-size:19px;line-height:24px}details.adv summary{padding:16px}.advgrp{padding:0 16px 14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.top,.inputs,.noprint,.mbar{display:none!important}.layout{grid-template-columns:1fr}.wrap{padding:0}body{background:#fff}.card{box-shadow:none;break-inside:avoid}.verdict{box-shadow:none}}
+
+/* Vista de fuentes */
+body.view-src .intro,body.view-src .layout,body.view-src .mbar{display:none!important}
+.srcview{max-width:960px;margin:0 auto}
+.srcview .back{margin-left:-12px;margin-bottom:16px}
+.srchead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--border)}
+.srchead h1{font-size:clamp(28px,2.6vw,36px);font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.srchead p{margin:10px 0 0;max-width:620px;color:var(--text-2)}
+.srcstats{display:flex;gap:28px;margin:0}
+.srcstats dt{font-size:12px;font-weight:500;color:var(--text-2)}
+.srcstats dd{margin:2px 0 0;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.srctools{margin:20px 0 8px;max-width:420px}
+.srcgrp{margin-top:28px}
+.srcgrp h2{font-size:16px;font-weight:600;margin-bottom:10px}
+.srcs{margin:0;padding:0;list-style:none;display:grid;gap:0;background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--r-xl);box-shadow:var(--shadow-card);overflow:hidden}
+.srcs li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;font-size:14px;line-height:22px;padding:16px 20px;border-bottom:1px solid var(--border);transition:background .4s}
+.srcs li:last-child{border-bottom:0}
+.srcs li b.id{display:inline-grid;place-items:center;height:24px;border-radius:var(--r-sm);background:var(--brand-soft);color:var(--brand-ink);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.srcs li.hl{background:var(--brand-soft)}
+.srcs a{display:inline-block;margin-top:4px;font-size:13px;overflow-wrap:anywhere}
+@media(max-width:600px){.srcs li{padding:14px 16px;grid-template-columns:34px minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -307,9 +324,18 @@ footer{margin-top:28px;font-size:13px;line-height:20px;color:var(--text-3);text-
     <section class="results" id="results" aria-live="polite"></section>
   </div>
 
-  <section class="card" id="fuentes" style="margin-top:20px">
-    <div class="card-head"><h3>Fuentes</h3><span class="note">Cada número de la herramienta enlaza aquí</span></div>
-    <div class="card-body"><ol class="srcs" id="srcList"></ol></div>
+  <section id="fuentes" class="srcview" hidden aria-labelledby="srcTitle">
+    <button type="button" class="btn btn-ghost btn-sm back" id="srcBack"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Volver a la calculadora</button>
+    <div class="srchead">
+      <div>
+        <h1 id="srcTitle">Fuentes y criterios</h1>
+        <p>Cada valor por defecto de la calculadora sale de una de estas publicaciones. El número es el mismo que aparece junto al dato. Cuando no hay una fuente confiable, el valor queda en cero o como dato tuyo.</p>
+      </div>
+      <dl class="srcstats"><div><dt>Fuentes</dt><dd id="srcCount">—</dd></div><div><dt>Precios y tasas</dt><dd>nov. 2026</dd></div></dl>
+    </div>
+    <div class="srctools"><div class="unit"><input type="text" id="srcFilter" placeholder="Buscar por autor, tema o número" aria-label="Buscar fuentes"></div></div>
+    <div id="srcList"></div>
+    <p class="note" id="srcEmpty" hidden>Ninguna fuente coincide con la búsqueda.</p>
   </section>
   <footer>BiogásLab es una herramienta de prefactibilidad: da un orden de magnitud y no reemplaza el diseño de ingeniería ni las cotizaciones de proveedores. Los datos se guardan solo en este navegador.</footer>
 </main>
@@ -723,7 +749,7 @@ let rT;const update=(full)=>{save();if(full)renderInputs();clearTimeout(rT);rT=s
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.src){showSource(b.dataset.src);return}
-  if(b.dataset.go){const g=b.dataset.go;try{$('#menu').hidePopover()}catch(err){}if(g==='sup')openSup();else if(g==='src')$('#fuentes').scrollIntoView({behavior:'smooth'});else if(g==='csv')$('#btnCsv').click();else if(g==='print')window.print();else if(g==='theme')$('#themeBtn').click();return}
+  if(b.dataset.go){const g=b.dataset.go;try{$('#menu').hidePopover()}catch(err){}if(g==='sup')openSup();else if(g==='src')showSource();else if(g==='csv')$('#btnCsv').click();else if(g==='print')window.print();else if(g==='theme')$('#themeBtn').click();return}
   if(b.dataset.mode){S.mode=b.dataset.mode;update(true)}
   else if(b.dataset.uso){S.uso=b.dataset.uso;update(true)}
   else if(b.dataset.capex){S.capexMode=b.dataset.capex;update(true);if(S.capexMode==='quote')setTimeout(()=>{const q=$('[data-k=capexQuote]');if(q)q.focus()},60)}
@@ -739,11 +765,19 @@ document.addEventListener('input',e=>{
   else if(el.dataset.adv){const k=el.dataset.adv;S.adv[k]=v===''?ADV_DEF[k]:Number(v);update(false)}
 });
 $('#btnReset').onclick=()=>{S.adv={...ADV_DEF};S.glpPrecio=DEF.glpPrecio;S.tarifa=DEF.tarifa;S.tInt=DEF.tInt;S.tDesc=DEF.tDesc;S.horiz=DEF.horiz;update(true)};
-function renderSources(){$('#srcList').innerHTML=SOURCES.map(([id,t,u],i)=>`<li id="src-${id}"><b class="id">${i+1}</b><div>${esc(t)}<br><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\//,'').slice(0,90))}${u.length>98?'…':''}</a></div></li>`).join('')}
-function showSource(id){const li=document.getElementById('src-'+id);if(!li)return;li.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});document.querySelectorAll('.srcs li.hl').forEach(x=>x.classList.remove('hl'));li.classList.add('hl');setTimeout(()=>li.classList.remove('hl'),2200)}
-function openSup(){const d=$('#advDet');d.open=true;d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
-document.querySelectorAll('[data-nav]').forEach(a=>a.addEventListener('click',e=>{if(a.dataset.nav==='sup'){e.preventDefault();openSup()}}));
-new IntersectionObserver(es=>{for(const e of es)document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',e.isIntersecting?a.dataset.nav==='src':a.dataset.nav==='calc'))},{threshold:.15}).observe($('#fuentes'));
+const SRC_GROUPS=[['Sustratos y rendimiento de metano',['S1','S2','S3','S4','S5','S6','S7','S29','S30','S31','S32','S35','S38','S39','S40']],['Proceso y diseño del digestor',['S8','S9','S10','S11','S28','S33','S34','S36','S37']],['Energía y equipos',['S12','S13','S14']],['Costos de inversión y operación',['S15','S16','S17']],['Precios, tasas y finanzas en Colombia',['S18','S19','S20','S21','S22','S23','S24']],['Impuestos e incentivos',['S25','S26','S27']]];
+function renderSources(){const by=Object.fromEntries(SOURCES.map((x,i)=>[x[0],[x,i+1]]));const q=($('#srcFilter')?.value||'').trim().toLowerCase();let shown=0;
+ $('#srcList').innerHTML=SRC_GROUPS.map(([g,ids])=>{const items=ids.filter(id=>by[id]).map(id=>{const [[sid,t,u],n]=by[id];if(q&&!(t.toLowerCase().includes(q)||String(n)===q||g.toLowerCase().includes(q)))return '';shown++;return `<li id="src-${sid}"><b class="id">${n}</b><div>${esc(t)}<br><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\//,'').slice(0,80))}${u.length>88?'…':''}</a></div></li>`}).join('');return items?`<section class="srcgrp"><h2>${esc(g)}</h2><ol class="srcs">${items}</ol></section>`:''}).join('');
+ $('#srcCount').textContent=SOURCES.length;$('#srcEmpty').hidden=shown>0}
+function setView(v,id){const src=v==='src';document.body.classList.toggle('view-src',src);$('#fuentes').hidden=!src;document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',src?a.dataset.nav==='src':a.dataset.nav==='calc'));if(src){if($('#srcFilter').value){$('#srcFilter').value='';renderSources()}const li=id&&document.getElementById('src-'+id);if(li){li.scrollIntoView({block:'center'});document.querySelectorAll('.srcs li.hl').forEach(x=>x.classList.remove('hl'));li.classList.add('hl');setTimeout(()=>li.classList.remove('hl'),2400)}else scrollTo(0,0)}else if(id)document.getElementById(id)?.scrollIntoView({block:'start'})}
+let lastCalcY=0;
+function showSource(id){if(!document.body.classList.contains('view-src'))lastCalcY=scrollY;history.pushState({v:'src'},'', '#fuentes');setView('src',id)}
+function backToCalc(){if(location.hash==='#fuentes'&&history.state&&history.state.v==='src')history.back();else{history.replaceState(null,'',location.pathname+location.search);setView('calc');scrollTo(0,lastCalcY)}}
+addEventListener('popstate',()=>{if(location.hash==='#fuentes')setView('src');else{setView('calc');scrollTo(0,lastCalcY)}});
+$('#srcBack').onclick=backToCalc;$('#srcFilter').addEventListener('input',renderSources);
+function openSup(){if(document.body.classList.contains('view-src')){history.replaceState(null,'',location.pathname+location.search);setView('calc')}const d=$('#advDet');d.open=true;d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+document.querySelectorAll('[data-nav]').forEach(a=>a.addEventListener('click',e=>{const n=a.dataset.nav;if(n==='src'){e.preventDefault();showSource()}else{if(document.body.classList.contains('view-src')){e.preventDefault();history.replaceState(null,'',location.pathname+location.search);setView('calc');if(n==='sup')openSup();else scrollTo(0,0);return}if(n==='sup'){e.preventDefault();openSup()}}}));
+if(location.hash==='#fuentes')setView('src');
 $('#btnPrint').onclick=()=>window.print();
 $('#btnCsv').onclick=()=>{if(!lastR||lastR.err||lastR.needQuote)return;const rows=[['Año','Ingresos','Costos','Intereses','Abono a capital','Impuesto','Flujo','Acumulado'],...lastR.rowsF.map(x=>[x.y,x.rev,x.op,x.int,x.prin,x.tax,x.cf,x.acc].map(v=>typeof v==='number'?String(Math.round(v)):v))];const csv='﻿'+rows.map(r=>r.join(';')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='flujo_caja_biogas.csv';document.body.append(a);a.click();a.remove()};
 /* tema */
