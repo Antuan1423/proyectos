@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BiogásLab y CompostLab · Herramientas de ingeniería de procesos</title>
+<meta name="description" content="Herramientas web gratuitas de ingeniería de procesos: BiogásLab, prefactibilidad de plantas de biogás en Colombia, y CompostLab, control de un banco experimental de compostaje.">
+<meta property="og:title" content="BiogásLab y CompostLab">
+<meta property="og:description" content="Herramientas web gratuitas para biogás y compostaje en Colombia.">
+<meta property="og:image" content="https://antuan1423.github.io/proyectos/compostlab/prototipo-reactores-800.jpg">
+<link rel="canonical" href="https://antuan1423.github.io/proyectos/">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{--bg:#f4f4f1;--card:#fff;--text:#1d1f1c;--muted:#5d625c;--line:#e2e2dc;--bio:#3047e0;--comp:#6d2f63;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#121311;--card:#1b1c1a;--text:#ecece8;--muted:#a6aaa3;--line:#2c2e2a;--bio:#8293ff;--comp:#c3a0cc}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);line-height:1.6}
+main{max-width:1040px;margin:0 auto;padding:56px 24px 64px}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;max-width:18ch}
+.lead{color:var(--muted);font-size:17px;max-width:62ch;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:40px}
+a.app{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+a.app:hover{transform:translateY(-2px);box-shadow:0 14px 30px -16px rgba(0,0,0,.35)}
+.app img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
+.band{height:6px}.app .body{padding:20px 22px 22px}
+.app h2{margin:0 0 6px;font-size:21px}.app p{margin:0;color:var(--muted);font-size:15px}
+.go{display:inline-block;margin-top:14px;font-weight:600;font-size:14px}
+.bio .band{background:var(--bio)}.bio .go{color:var(--bio)}.comp .band{background:var(--comp)}.comp .go{color:var(--comp)}
+.cover{display:grid;place-items:center;aspect-ratio:16/9;background:linear-gradient(160deg,#13b6cf,#3047e0 55%,#1b2590)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Herramientas de ingeniería de procesos</h1>
+  <p class="lead">Aplicaciones web gratuitas, hechas para el contexto colombiano, que funcionan en el celular y guardan los datos solo en tu navegador.</p>
+  <div class="grid">
+    <a class="app bio" href="biogas/">
+      <div class="cover"><svg width="72" height="72" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2C24 9 31 14.5 31 22.5A13 13 0 0 1 5 22.5C5 14.5 12 9 18 2Z" fill="#fff" opacity=".95"/><path d="M18 29.5a4.2 4.2 0 0 1-4.2-4.2c0-2.6 2-4.2 4.2-7 2.2 2.8 4.2 4.4 4.2 7a4.2 4.2 0 0 1-4.2 4.2Z" fill="#3047e0"/></svg></div>
+      <div class="band"></div>
+      <div class="body"><h2>BiogásLab</h2><p>Prefactibilidad de plantas de biogás con residuos, lodos y efluentes: tamaño del biodigestor, inversión, TIR, VPN y recuperación, con cada dato respaldado por su fuente.</p><span class="go">Abrir BiogásLab</span></div>
+    </a>
+    <a class="app comp" href="compostlab/">
+      <img src="compostlab/prototipo-reactores-800.jpg" alt="Ilustración del prototipo de dos reactores de compostaje de 10 L" width="800" height="450">
+      <div class="band"></div>
+      <div class="body"><h2>CompostLab</h2><p>Control del banco experimental de compostaje con residuos vegetales y gallinaza: requerimientos, cotizaciones, presupuesto, construcción, pruebas y riesgos.</p><span class="go">Abrir CompostLab</span></div>
+    </a>
+  </div>
+</main>
+</body>
+</html>
